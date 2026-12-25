@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://ceufb2hngvov1"]
+
+[ext_resource type="Texture2D" uid="uid://cynewit48r12a" path="res://assets/idle.png" id="1_deabe"]
+[ext_resource type="Script" uid="uid://cd8477nn4jywv" path="res://script/yuda.gd" id="1_mp81r"]
+[ext_resource type="Texture2D" uid="uid://dj1bpph2b2o41" path="res://assets/walk.png" id="2_mp81r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npx27"]
+atlas = ExtResource("1_deabe")
+region = Rect2(0, 0, 215, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fajlp"]
+atlas = ExtResource("1_deabe")
+region = Rect2(215, 0, 215, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0d4y"]
+atlas = ExtResource("2_mp81r")
+region = Rect2(213, 0, 213, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7425l"]
+atlas = ExtResource("2_mp81r")
+region = Rect2(426, 0, 213, 220)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npx27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fajlp")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0d4y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7425l")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_14cdr"]
+radius = 59.0
+height = 218.0
+
+[node name="Yuda" type="CharacterBody2D" unique_id=179473027]
+script = ExtResource("1_mp81r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1547556179]
+sprite_frames = SubResource("SpriteFrames_htemk")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1655492820]
+shape = SubResource("CapsuleShape2D_14cdr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=854783387]
+position = Vector2(4, -173)
+limit_left = 0
+limit_right = 3192
+limit_bottom = 648
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.5
+drag_right_margin = 0.5
