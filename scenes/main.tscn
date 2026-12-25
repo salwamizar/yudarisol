@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccledtou1s8ei"]
 
 [ext_resource type="PackedScene" uid="uid://ck615r11fj8rs" path="res://scenes/crystal.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://d8wofvto88v8" path="res://scenes/area_2d.tscn" id="2_0wfyh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
 size = Vector2(1163, 94)
@@ -20,11 +21,12 @@ shape = SubResource("RectangleShape2D_htemk")
 [node name="crystal" parent="." unique_id=1237032396 instance=ExtResource("1_o5qli")]
 position = Vector2(464, 287)
 rotation = 0.74567044
-collision_layer = 2
-collision_mask = 2
 speed = 30.0
 
 [node name="crystal2" parent="." unique_id=261500656 instance=ExtResource("1_o5qli")]
-position = Vector2(802, 269)
+position = Vector2(265, 147)
 rotation = -0.36897466
 speed = 30.0
+
+[node name="Area2D" parent="." unique_id=384139290 instance=ExtResource("2_0wfyh")]
+position = Vector2(369, -15)
