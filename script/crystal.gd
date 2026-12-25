@@ -4,7 +4,7 @@ var held = false
 var offset = Vector2.ZERO
 static var occupied = false  
 
-@export var speed = 20.0
+@export var speed = 1000.0
 
 func grab():
 	if occupied:
@@ -20,12 +20,13 @@ func release():
 	held = false
 	lock_rotation = false
 	occupied = false
+	linear_velocity = linear_velocity * 0.15
 
 func _physics_process(delta):
 	if held:
 		var target = get_global_mouse_position() + offset
-		linear_velocity = (target - global_position) * speed
-		linear_velocity = linear_velocity.limit_length(3000)
+		linear_velocity = (target - global_position) / delta
+		linear_velocity = linear_velocity.limit_length(5000)
 
 func _on_input_event(viewport, event, shape_idx):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
