@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cb6d5ofwnntol"]
+
+[ext_resource type="Texture2D" uid="uid://wekfjldf6dv7" path="res://assets/images/background.png" id="1_7e5qt"]
+[ext_resource type="PackedScene" uid="uid://cypxcadw7xyf2" path="res://scenes/player.tscn" id="2_f612h"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_htemk"]
+a = Vector2(4, 654)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_14cdr"]
+a = Vector2(2, 653)
+
+[node name="Hall" type="Node2D" unique_id=1173740352]
+
+[node name="backgground" type="Sprite2D" parent="." unique_id=348363948]
+position = Vector2(1728, 573)
+scale = Vector2(1.4375, 1.4375)
+texture = ExtResource("1_7e5qt")
+
+[node name="player" parent="." unique_id=1588185167 instance=ExtResource("2_f612h")]
+position = Vector2(78, 327)
+
+[node name="worldBoundaries" type="Node2D" parent="." unique_id=1814746400]
+
+[node name="leftWall" type="StaticBody2D" parent="worldBoundaries" unique_id=1054955381]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="worldBoundaries/leftWall" unique_id=1035960293]
+shape = SubResource("SegmentShape2D_htemk")
+
+[node name="rightWall" type="StaticBody2D" parent="worldBoundaries" unique_id=907224326]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="worldBoundaries/rightWall" unique_id=1712064907]
+position = Vector2(3452, -7)
+shape = SubResource("SegmentShape2D_14cdr")
