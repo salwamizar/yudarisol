@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ctvuplge5w3os"]
+
+[ext_resource type="Texture2D" uid="uid://cdcfhs3ws3t63" path="res://assets/background.png" id="1_0c8vd"]
+[ext_resource type="PackedScene" uid="uid://ceufb2hngvov1" path="res://scene/yuda.tscn" id="2_yt60f"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_htemk"]
+a = Vector2(-10, 1073)
+
+[node name="Node2D" type="Node2D" unique_id=575602592]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2109343006]
+position = Vector2(1592, 535)
+scale = Vector2(1.33, 1.33)
+texture = ExtResource("1_0c8vd")
+
+[node name="Yuda" parent="." unique_id=179473027 instance=ExtResource("2_yt60f")]
+position = Vector2(573, 509)
+
+[node name="Boundaries" type="Node2D" parent="." unique_id=1974567413]
+
+[node name="LeftWall" type="StaticBody2D" parent="Boundaries" unique_id=857414962]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/LeftWall" unique_id=46202009]
+shape = SubResource("SegmentShape2D_htemk")
+
+[node name="LeftWall2" type="StaticBody2D" parent="Boundaries" unique_id=317301343]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/LeftWall2" unique_id=1012666630]
+position = Vector2(3193, -27)
+shape = SubResource("SegmentShape2D_htemk")
