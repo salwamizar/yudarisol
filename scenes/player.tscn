@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cypxcadw7xyf2"]
+
+[ext_resource type="Texture2D" uid="uid://cjqfu3edt0g8r" path="res://assets/player/idle.png" id="1_g2els"]
+[ext_resource type="Script" uid="uid://bwgl1oe5kyy4k" path="res://script/player.gd" id="1_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://dhkdwhmfi41d2" path="res://assets/player/walk.png" id="2_qhqgy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("1_g2els")
+region = Rect2(0, 0, 215, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("1_g2els")
+region = Rect2(215, 0, 215, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(213, 0, 213, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(426, 0, 213, 220)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_14cdr"]
+radius = 60.0
+height = 228.0
+
+[node name="player" type="CharacterBody2D" unique_id=1588185167]
+script = ExtResource("1_qhqgy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1596214923]
+position = Vector2(138, 164)
+sprite_frames = SubResource("SpriteFrames_htemk")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.69553876
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=783639256]
+position = Vector2(132, 164)
+shape = SubResource("CapsuleShape2D_14cdr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=986228824]
+limit_left = 0
+limit_right = 5760
+limit_smoothed = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.5
+drag_right_margin = 0.5
