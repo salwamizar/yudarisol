@@ -5,6 +5,7 @@ var offset = Vector2.ZERO
 static var occupied = false  
 
 @export var speed = 1000.0
+@export var food_name = "crystal" 
 
 func grab():
 	if occupied:
@@ -20,7 +21,7 @@ func release():
 	held = false
 	lock_rotation = false
 	occupied = false
-	linear_velocity = linear_velocity * 0.15
+	linear_velocity = linear_velocity * 0.01
 
 func _physics_process(delta):
 	if held:
