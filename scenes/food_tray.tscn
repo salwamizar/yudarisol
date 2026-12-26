@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cjha5uigx3ee3"]
+
+[ext_resource type="Script" uid="uid://dvgafdx55kbj2" path="res://food_tray.gd" id="1_0p75n"]
+[ext_resource type="PackedScene" uid="uid://ck615r11fj8rs" path="res://scenes/crystal.tscn" id="2_n1s0k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1s0k"]
+
+[node name="FoodTray" type="Area2D" unique_id=1300129459]
+script = ExtResource("1_0p75n")
+item_scene = ExtResource("2_n1s0k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=402953576]
+scale = Vector2(10, 10)
+shape = SubResource("RectangleShape2D_n1s0k")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ccledtou1s8ei"]
 
-[ext_resource type="PackedScene" uid="uid://ck615r11fj8rs" path="res://scenes/crystal.tscn" id="1_o5qli"]
-[ext_resource type="PackedScene" uid="uid://d8wofvto88v8" path="res://scenes/area_2d.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://d8wofvto88v8" path="res://scenes/plasticReceiver.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cjha5uigx3ee3" path="res://scenes/food_tray.tscn" id="2_sugp2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
 size = Vector2(1163, 94)
@@ -18,18 +18,8 @@ visibility_layer = 3
 position = Vector2(577.5, 639)
 shape = SubResource("RectangleShape2D_htemk")
 
-[node name="crystal" parent="." unique_id=1237032396 instance=ExtResource("1_o5qli")]
-position = Vector2(464, 287)
-rotation = 0.74567044
-speed = 30.0
-
-[node name="crystal2" parent="." unique_id=261500656 instance=ExtResource("1_o5qli")]
-position = Vector2(265, 147)
-rotation = -0.36897466
-speed = 30.0
-food_name = "pasta"
-
 [node name="Area2D" parent="." unique_id=384139290 instance=ExtResource("2_0wfyh")]
-position = Vector2(369, -15)
+position = Vector2(987, 397)
 
-[node name="crystal3" parent="." unique_id=300772430 instance=ExtResource("1_o5qli")]
+[node name="FoodTray" parent="." unique_id=1300129459 instance=ExtResource("2_sugp2")]
+position = Vector2(342, 232)
