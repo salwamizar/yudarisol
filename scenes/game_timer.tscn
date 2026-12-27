@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cice0xcx5ir0e"]
+
+[ext_resource type="Script" uid="uid://tla4gmbm5dui" path="res://script/game_timer.gd" id="1_2u28t"]
+
+[node name="gameTimer" type="Node" unique_id=1925632184]
+script = ExtResource("1_2u28t")
+timerLeft = 60
+
+[node name="Timer" type="Timer" parent="." unique_id=667395995]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=38748642]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=2097334591]
+offset_left = 1046.0
+offset_top = 15.0
+offset_right = 1133.0
+offset_bottom = 73.0
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
