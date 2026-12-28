@@ -1,5 +1,5 @@
 extends RigidBody2D
-
+class_name Item
 var held = false
 var offset = Vector2.ZERO
 static var occupied = false  

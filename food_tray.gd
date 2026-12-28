@@ -3,9 +3,11 @@ extends Area2D
 @export var item_scene: PackedScene
 
 func spawn():
+	if Item.occupied:
+		return
 	var item = item_scene.instantiate() 
 	get_parent().add_child(item)
-	item.global_position = get_global_mouse_position()
+	item.global_position = global_position
 	item.grab()
 
 func _on_input_event(viewport, event, shape_idx):
