@@ -5,7 +5,8 @@ extends Area2D
 func spawn():
 	var item = item_scene.instantiate() 
 	get_parent().add_child(item)
-	item.global_position = global_position
+	item.global_position = get_global_mouse_position()
+	item.grab()
 
 func _on_input_event(viewport, event, shape_idx):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
