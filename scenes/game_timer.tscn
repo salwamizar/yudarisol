@@ -1,24 +1,55 @@
 [gd_scene format=3 uid="uid://cice0xcx5ir0e"]
 
 [ext_resource type="Script" uid="uid://tla4gmbm5dui" path="res://script/game_timer.gd" id="1_2u28t"]
+[ext_resource type="Texture2D" uid="uid://bjq888etuxr3a" path="res://assets/button/Group 6.png" id="2_iww2t"]
+[ext_resource type="Texture2D" uid="uid://bwkksnto8k0ge" path="res://assets/button/Group 5.png" id="3_fh7mr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_htemk"]
 
 [node name="gameTimer" type="Node" unique_id=1925632184]
+process_mode = 1
 script = ExtResource("1_2u28t")
-timerLeft = 60
+timerLeft = 10
 
 [node name="Timer" type="Timer" parent="." unique_id=667395995]
+process_mode = 1
 wait_time = 10.0
 one_shot = true
 autostart = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=38748642]
+process_mode = 1
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=2097334591]
-offset_left = 1046.0
-offset_top = 15.0
-offset_right = 1133.0
-offset_bottom = 73.0
-theme_override_font_sizes/font_size = 25
+offset_left = 1600.0
+offset_top = 22.0
+offset_right = 1687.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 30
+label_settings = SubResource("LabelSettings_htemk")
 horizontal_alignment = 1
 
+[node name="startButton" type="Button" parent="CanvasLayer" unique_id=891910408]
+process_mode = 2
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -204.0
+offset_bottom = 204.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 15
+icon = ExtResource("2_iww2t")
+
+[node name="pauseButton" type="Button" parent="CanvasLayer" unique_id=1037560775]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -204.0
+offset_bottom = 204.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 15
+icon = ExtResource("3_fh7mr")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="CanvasLayer/startButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/pauseButton" to="." method="_on_pause_button_pressed"]

@@ -5,7 +5,7 @@ extends CharacterBody2D
 const SPEED = 400.0
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 
 	if velocity.x > 1 or velocity.x < -1:
 		animated_sprite_2d.animation = "walk"

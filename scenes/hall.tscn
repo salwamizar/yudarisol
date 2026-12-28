@@ -6,10 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://cice0xcx5ir0e" path="res://scenes/game_timer.tscn" id="2_jeex6"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_htemk"]
-a = Vector2(4, 654)
+a = Vector2(0, 1083)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_14cdr"]
-a = Vector2(2, 653)
+a = Vector2(2, 1100)
 
 [node name="Hall" type="Node2D" unique_id=1173740352]
 script = ExtResource("1_f612h")
@@ -17,12 +17,13 @@ script = ExtResource("1_f612h")
 [node name="gameTimer" parent="." unique_id=1925632184 instance=ExtResource("2_jeex6")]
 
 [node name="backgground" type="Sprite2D" parent="." unique_id=348363948]
-position = Vector2(1725.0001, 575)
-scale = Vector2(1.4375, 1.4375)
+position = Vector2(2500.5, 833.5)
+scale = Vector2(2.08375, 2.08375)
 texture = ExtResource("1_7e5qt")
 
 [node name="player" parent="." unique_id=1588185167 instance=ExtResource("2_f612h")]
-position = Vector2(78, 327)
+position = Vector2(67, 537)
+scale = Vector2(1.5, 1.5)
 
 [node name="worldBoundaries" type="Node2D" parent="." unique_id=1814746400]
 
@@ -34,5 +35,5 @@ shape = SubResource("SegmentShape2D_htemk")
 [node name="rightWall" type="StaticBody2D" parent="worldBoundaries" unique_id=907224326]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="worldBoundaries/rightWall" unique_id=1712064907]
-position = Vector2(3452, -7)
+position = Vector2(5002, -7)
 shape = SubResource("SegmentShape2D_14cdr")
