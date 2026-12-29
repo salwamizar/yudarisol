@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Yuda Risol"
-run/main_scene="uid://ccledtou1s8ei"
+run/main_scene="uid://bc4cy5cos8nr2"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
